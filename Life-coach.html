@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Life-coach.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="zoe-ai-life-coach---complete-end-to-end-architecture">Zoe AI Life Coach - Complete End-to-End Architecture</h1>
+<h2 id="system-overview">System Overview</h2>
+<p>Zoe AI is built as an agentic AI system using <strong>LangGraph</strong> for workflow orchestration and <strong>Model Context Protocol (MCP)</strong> for seamless tool integration. The architecture supports multi-platform messaging (WhatsApp/Telegram) with intelligent coaching capabilities.</p>
+<h2 id="core-architecture-components">Core Architecture Components</h2>
+<h3 id="1-langgraph-workflow-engine">1. LangGraph Workflow Engine</h3>
+<pre><code class="language-mermaid"><div class="mermaid">graph TD
+    A[User Input] --> B[Intent Classification Node]
+    B --> C{Intent Type}
+    C -->|Goal Setting| D[Goal Planning Agent]
+    C -->|Progress Check| E[Accountability Agent]
+    C -->|Motivation| F[Coaching Agent]
+    C -->|Schedule| G[Reminder Agent]
+    
+    D --> H[Plan Generation]
+    E --> I[Progress Analysis]
+    F --> J[Motivational Response]
+    G --> K[Reminder Scheduling]
+    
+    H --> L[MCP Context Update]
+    I --> L
+    J --> L
+    K --> L
+    
+    L --> M[Response Generation]
+    M --> N[Message Delivery]
+</div></code></pre>
+<h3 id="2-model-context-protocol-mcp-integration">2. Model Context Protocol (MCP) Integration</h3>
+<p><strong>MCP Servers Architecture:</strong></p>
+<ul>
+<li><strong>User Context Server</strong>: Manages user profiles, preferences, and history</li>
+<li><strong>Goal Management Server</strong>: Handles goal creation, tracking, and updates</li>
+<li><strong>Progress Tracking Server</strong>: Monitors completion rates and analytics</li>
+<li><strong>Notification Server</strong>: Manages scheduling and delivery of reminders</li>
+<li><strong>External Integration Server</strong>: Connects to WhatsApp/Telegram APIs</li>
+</ul>
+<h2 id="technical-stack--resources-required">Technical Stack &amp; Resources Required</h2>
+<h3 id="infrastructure-requirements">Infrastructure Requirements</h3>
+<h4 id="cloud-infrastructure-aws-recommended">Cloud Infrastructure (AWS Recommended)</h4>
+<pre class="hljs"><code><div><span class="hljs-attr">Compute Resources:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">EC2 Instances:</span> <span class="hljs-string">3x</span> <span class="hljs-string">t3.large</span> <span class="hljs-string">(API</span> <span class="hljs-string">servers)</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">ECS Fargate:</span> <span class="hljs-string">Auto-scaling</span> <span class="hljs-string">containers</span> <span class="hljs-string">for</span> <span class="hljs-string">agents</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">Lambda Functions:</span> <span class="hljs-string">Event-driven</span> <span class="hljs-string">processing</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">Application Load Balancer:</span> <span class="hljs-string">Traffic</span> <span class="hljs-string">distribution</span>
+
+<span class="hljs-attr">Database Layer:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">RDS PostgreSQL:</span> <span class="hljs-string">User</span> <span class="hljs-string">data,</span> <span class="hljs-string">goals,</span> <span class="hljs-string">progress</span> <span class="hljs-string">(db.t3.medium)</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">ElastiCache Redis:</span> <span class="hljs-string">Session</span> <span class="hljs-string">management</span> <span class="hljs-string">and</span> <span class="hljs-string">caching</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">DynamoDB:</span> <span class="hljs-string">Message</span> <span class="hljs-string">queuing</span> <span class="hljs-string">and</span> <span class="hljs-string">real-time</span> <span class="hljs-string">data</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">S3:</span> <span class="hljs-string">File</span> <span class="hljs-string">storage</span> <span class="hljs-string">and</span> <span class="hljs-string">backups</span>
+
+<span class="hljs-attr">AI/ML Services:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">SageMaker:</span> <span class="hljs-string">Model</span> <span class="hljs-string">hosting</span> <span class="hljs-string">and</span> <span class="hljs-string">inference</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">Bedrock:</span> <span class="hljs-string">Access</span> <span class="hljs-string">to</span> <span class="hljs-string">Claude/GPT</span> <span class="hljs-string">models</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">EventBridge:</span> <span class="hljs-string">Event-driven</span> <span class="hljs-string">architecture</span>
+</div></code></pre>
+<h4 id="monthly-cost-estimate-800-1200-usd">Monthly Cost Estimate: $800-1200 USD</h4>
+<h3 id="development-stack">Development Stack</h3>
+<h4 id="backend-architecture">Backend Architecture</h4>
+<pre class="hljs"><code><div><span class="hljs-comment"># Core Technologies</span>
+LangGraph: <span class="hljs-number">0.2</span>.x          <span class="hljs-comment"># Workflow orchestration</span>
+MCP SDK: Latest            <span class="hljs-comment"># Context protocol implementation</span>
+FastAPI: <span class="hljs-number">0.104</span>.x          <span class="hljs-comment"># API framework</span>
+Pydantic: <span class="hljs-number">2.</span>x             <span class="hljs-comment"># Data validation</span>
+SQLAlchemy: <span class="hljs-number">2.</span>x           <span class="hljs-comment"># Database ORM</span>
+Celery: <span class="hljs-number">5.</span>x               <span class="hljs-comment"># Task queue</span>
+Redis: <span class="hljs-number">7.</span>x                <span class="hljs-comment"># Caching and message broker</span>
+
+<span class="hljs-comment"># AI/ML Stack</span>
+OpenAI/Anthropic SDK      <span class="hljs-comment"># LLM integration</span>
+Sentence Transformers     <span class="hljs-comment"># Embeddings</span>
+ChromaDB                  <span class="hljs-comment"># Vector database</span>
+Pandas/NumPy              <span class="hljs-comment"># Data processing</span>
+</div></code></pre>
+<h4 id="messaging-platform-integration">Messaging Platform Integration</h4>
+<pre class="hljs"><code><div><span class="hljs-comment"># WhatsApp Business API</span>
+whatsapp-business-python  <span class="hljs-comment"># Official SDK</span>
+Flask-Webhook            <span class="hljs-comment"># Webhook handling</span>
+
+<span class="hljs-comment"># Telegram Bot API</span>
+python-telegram-bot      <span class="hljs-comment"># Bot framework</span>
+asyncio                  <span class="hljs-comment"># Async processing</span>
+</div></code></pre>
+<h2 id="system-components-detail">System Components Detail</h2>
+<h3 id="1-langgraph-agent-architecture">1. LangGraph Agent Architecture</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># agents/coaching_workflow.py</span>
+<span class="hljs-keyword">from</span> langgraph <span class="hljs-keyword">import</span> StateGraph, START, END
+<span class="hljs-keyword">from</span> typing <span class="hljs-keyword">import</span> TypedDict, Annotated
+<span class="hljs-keyword">import</span> operator
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">CoachingState</span><span class="hljs-params">(TypedDict)</span>:</span>
+    user_id: str
+    message: str
+    intent: str
+    context: dict
+    response: str
+    actions: Annotated[list, operator.add]
+
+<span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">create_coaching_workflow</span><span class="hljs-params">()</span>:</span>
+    workflow = StateGraph(CoachingState)
+    
+    <span class="hljs-comment"># Add nodes</span>
+    workflow.add_node(<span class="hljs-string">"classify_intent"</span>, classify_user_intent)
+    workflow.add_node(<span class="hljs-string">"goal_planning"</span>, goal_planning_agent)
+    workflow.add_node(<span class="hljs-string">"accountability"</span>, accountability_agent)
+    workflow.add_node(<span class="hljs-string">"motivation"</span>, motivation_agent)
+    workflow.add_node(<span class="hljs-string">"reminder_setup"</span>, reminder_agent)
+    workflow.add_node(<span class="hljs-string">"generate_response"</span>, response_generator)
+    
+    <span class="hljs-comment"># Add edges with conditional routing</span>
+    workflow.add_edge(START, <span class="hljs-string">"classify_intent"</span>)
+    workflow.add_conditional_edges(
+        <span class="hljs-string">"classify_intent"</span>,
+        route_to_agent,
+        {
+            <span class="hljs-string">"goal_setting"</span>: <span class="hljs-string">"goal_planning"</span>,
+            <span class="hljs-string">"progress_check"</span>: <span class="hljs-string">"accountability"</span>, 
+            <span class="hljs-string">"motivation"</span>: <span class="hljs-string">"motivation"</span>,
+            <span class="hljs-string">"reminder"</span>: <span class="hljs-string">"reminder_setup"</span>
+        }
+    )
+    
+    <span class="hljs-comment"># All agents route to response generation</span>
+    <span class="hljs-keyword">for</span> agent <span class="hljs-keyword">in</span> [<span class="hljs-string">"goal_planning"</span>, <span class="hljs-string">"accountability"</span>, <span class="hljs-string">"motivation"</span>, <span class="hljs-string">"reminder_setup"</span>]:
+        workflow.add_edge(agent, <span class="hljs-string">"generate_response"</span>)
+    
+    workflow.add_edge(<span class="hljs-string">"generate_response"</span>, END)
+    
+    <span class="hljs-keyword">return</span> workflow.compile()
+</div></code></pre>
+<h3 id="2-mcp-server-implementation">2. MCP Server Implementation</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># mcp_servers/user_context_server.py</span>
+<span class="hljs-keyword">import</span> asyncio
+<span class="hljs-keyword">from</span> mcp <span class="hljs-keyword">import</span> create_server, ServerOptions
+<span class="hljs-keyword">from</span> mcp.server.models <span class="hljs-keyword">import</span> InitializeResult
+<span class="hljs-keyword">from</span> mcp.types <span class="hljs-keyword">import</span> Resource, Tool
+
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">UserContextServer</span>:</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self)</span>:</span>
+        self.server = create_server(<span class="hljs-string">"user-context"</span>)
+        self.setup_tools()
+    
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">setup_tools</span><span class="hljs-params">(self)</span>:</span>
+<span class="hljs-meta">        @self.server.tool()</span>
+        <span class="hljs-keyword">async</span> <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_user_profile</span><span class="hljs-params">(user_id: str)</span> -&gt; dict:</span>
+            <span class="hljs-string">"""Retrieve user profile and preferences"""</span>
+            <span class="hljs-comment"># Database query logic</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> self.db.fetch_user_profile(user_id)
+        
+<span class="hljs-meta">        @self.server.tool()</span>
+        <span class="hljs-keyword">async</span> <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">update_user_context</span><span class="hljs-params">(user_id: str, context: dict)</span> -&gt; bool:</span>
+            <span class="hljs-string">"""Update user context and preferences"""</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> self.db.update_context(user_id, context)
+        
+<span class="hljs-meta">        @self.server.tool()</span>
+        <span class="hljs-keyword">async</span> <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">get_conversation_history</span><span class="hljs-params">(user_id: str, limit: int = <span class="hljs-number">10</span>)</span> -&gt; list:</span>
+            <span class="hljs-string">"""Get recent conversation history"""</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> self.db.fetch_history(user_id, limit)
+
+<span class="hljs-comment"># mcp_servers/goal_management_server.py</span>
+<span class="hljs-class"><span class="hljs-keyword">class</span> <span class="hljs-title">GoalManagementServer</span>:</span>
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">__init__</span><span class="hljs-params">(self)</span>:</span>
+        self.server = create_server(<span class="hljs-string">"goal-management"</span>)
+        self.setup_tools()
+    
+    <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">setup_tools</span><span class="hljs-params">(self)</span>:</span>
+<span class="hljs-meta">        @self.server.tool()</span>
+        <span class="hljs-keyword">async</span> <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">create_goal_plan</span><span class="hljs-params">(user_id: str, goals: list, preferences: dict)</span> -&gt; dict:</span>
+            <span class="hljs-string">"""Generate personalized goal plan"""</span>
+            plan = <span class="hljs-keyword">await</span> self.ai_planner.create_plan(goals, preferences)
+            <span class="hljs-keyword">await</span> self.db.save_plan(user_id, plan)
+            <span class="hljs-keyword">return</span> plan
+        
+<span class="hljs-meta">        @self.server.tool()</span>
+        <span class="hljs-keyword">async</span> <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">track_progress</span><span class="hljs-params">(user_id: str, completed_tasks: list)</span> -&gt; dict:</span>
+            <span class="hljs-string">"""Update progress and calculate metrics"""</span>
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> self.progress_tracker.update(user_id, completed_tasks)
+</div></code></pre>
+<h3 id="3-database-schema">3. Database Schema</h3>
+<pre class="hljs"><code><div><span class="hljs-comment">-- PostgreSQL Schema</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> <span class="hljs-keyword">users</span> (
+    <span class="hljs-keyword">id</span> <span class="hljs-keyword">UUID</span> PRIMARY <span class="hljs-keyword">KEY</span> <span class="hljs-keyword">DEFAULT</span> gen_random_uuid(),
+    phone_number <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">20</span>) <span class="hljs-keyword">UNIQUE</span> <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    <span class="hljs-keyword">name</span> <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">100</span>),
+    lifestyle <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">50</span>),
+    timezone <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">50</span>),
+    preferences JSONB,
+    created_at <span class="hljs-built_in">TIMESTAMP</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">NOW</span>(),
+    updated_at <span class="hljs-built_in">TIMESTAMP</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">NOW</span>()
+);
+
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> goals (
+    <span class="hljs-keyword">id</span> <span class="hljs-keyword">UUID</span> PRIMARY <span class="hljs-keyword">KEY</span> <span class="hljs-keyword">DEFAULT</span> gen_random_uuid(),
+    user_id <span class="hljs-keyword">UUID</span> <span class="hljs-keyword">REFERENCES</span> <span class="hljs-keyword">users</span>(<span class="hljs-keyword">id</span>),
+    <span class="hljs-keyword">category</span> <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">50</span>) <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    title <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">200</span>) <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    description <span class="hljs-built_in">TEXT</span>,
+    target_date <span class="hljs-built_in">DATE</span>,
+    <span class="hljs-keyword">status</span> <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">20</span>) <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">'active'</span>,
+    created_at <span class="hljs-built_in">TIMESTAMP</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">NOW</span>()
+);
+
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> daily_plans (
+    <span class="hljs-keyword">id</span> <span class="hljs-keyword">UUID</span> PRIMARY <span class="hljs-keyword">KEY</span> <span class="hljs-keyword">DEFAULT</span> gen_random_uuid(),
+    user_id <span class="hljs-keyword">UUID</span> <span class="hljs-keyword">REFERENCES</span> <span class="hljs-keyword">users</span>(<span class="hljs-keyword">id</span>),
+    goal_id <span class="hljs-keyword">UUID</span> <span class="hljs-keyword">REFERENCES</span> goals(<span class="hljs-keyword">id</span>),
+    plan_date <span class="hljs-built_in">DATE</span> <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    tasks JSONB <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    completed_tasks JSONB <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">'[]'</span>,
+    completion_rate <span class="hljs-built_in">FLOAT</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-number">0</span>,
+    created_at <span class="hljs-built_in">TIMESTAMP</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">NOW</span>()
+);
+
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> conversations (
+    <span class="hljs-keyword">id</span> <span class="hljs-keyword">UUID</span> PRIMARY <span class="hljs-keyword">KEY</span> <span class="hljs-keyword">DEFAULT</span> gen_random_uuid(),
+    user_id <span class="hljs-keyword">UUID</span> <span class="hljs-keyword">REFERENCES</span> <span class="hljs-keyword">users</span>(<span class="hljs-keyword">id</span>),
+    message <span class="hljs-built_in">TEXT</span> <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    sender <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">10</span>) <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>, <span class="hljs-comment">-- 'user' or 'zoe'</span>
+    intent <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">50</span>),
+    <span class="hljs-keyword">context</span> JSONB,
+    platform <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">20</span>), <span class="hljs-comment">-- 'whatsapp' or 'telegram'</span>
+    created_at <span class="hljs-built_in">TIMESTAMP</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">NOW</span>()
+);
+
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> reminders (
+    <span class="hljs-keyword">id</span> <span class="hljs-keyword">UUID</span> PRIMARY <span class="hljs-keyword">KEY</span> <span class="hljs-keyword">DEFAULT</span> gen_random_uuid(),
+    user_id <span class="hljs-keyword">UUID</span> <span class="hljs-keyword">REFERENCES</span> <span class="hljs-keyword">users</span>(<span class="hljs-keyword">id</span>),
+    goal_id <span class="hljs-keyword">UUID</span> <span class="hljs-keyword">REFERENCES</span> goals(<span class="hljs-keyword">id</span>),
+    reminder_type <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">50</span>) <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    message <span class="hljs-built_in">TEXT</span> <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    scheduled_time <span class="hljs-built_in">TIMESTAMP</span> <span class="hljs-keyword">NOT</span> <span class="hljs-literal">NULL</span>,
+    <span class="hljs-keyword">status</span> <span class="hljs-built_in">VARCHAR</span>(<span class="hljs-number">20</span>) <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">'pending'</span>,
+    created_at <span class="hljs-built_in">TIMESTAMP</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">NOW</span>()
+);
+
+<span class="hljs-comment">-- Indexes for performance</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">INDEX</span> idx_users_phone <span class="hljs-keyword">ON</span> <span class="hljs-keyword">users</span>(phone_number);
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">INDEX</span> idx_goals_user <span class="hljs-keyword">ON</span> goals(user_id);
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">INDEX</span> idx_daily_plans_user_date <span class="hljs-keyword">ON</span> daily_plans(user_id, plan_date);
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">INDEX</span> idx_conversations_user <span class="hljs-keyword">ON</span> conversations(user_id);
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">INDEX</span> idx_reminders_scheduled <span class="hljs-keyword">ON</span> reminders(scheduled_time, <span class="hljs-keyword">status</span>);
+</div></code></pre>
+<h2 id="implementation-phases">Implementation Phases</h2>
+<h3 id="phase-1-core-system-weeks-1-4">Phase 1: Core System (Weeks 1-4)</h3>
+<p><strong>Deliverables:</strong></p>
+<ul>
+<li>LangGraph workflow engine</li>
+<li>MCP server architecture</li>
+<li>PostgreSQL database setup</li>
+<li>Basic FastAPI backend</li>
+<li>User registration and goal setting</li>
+</ul>
+<p><strong>Resources Needed:</strong></p>
+<ul>
+<li>2 Backend Developers</li>
+<li>1 DevOps Engineer</li>
+<li>1 AI/ML Engineer</li>
+</ul>
+<h3 id="phase-2-messaging-integration-weeks-5-8">Phase 2: Messaging Integration (Weeks 5-8)</h3>
+<p><strong>Deliverables:</strong></p>
+<ul>
+<li>WhatsApp Business API integration</li>
+<li>Telegram Bot implementation</li>
+<li>Webhook processing</li>
+<li>Message routing and delivery</li>
+<li>Real-time notifications</li>
+</ul>
+<p><strong>Resources Needed:</strong></p>
+<ul>
+<li>1 Integration Specialist</li>
+<li>1 Frontend Developer (for web dashboard)</li>
+<li>Continued backend support</li>
+</ul>
+<h3 id="phase-3-ai-enhancement-weeks-9-12">Phase 3: AI Enhancement (Weeks 9-12)</h3>
+<p><strong>Deliverables:</strong></p>
+<ul>
+<li>Advanced coaching algorithms</li>
+<li>Personalization engine</li>
+<li>Progress analytics</li>
+<li>A/B testing framework</li>
+<li>Performance optimization</li>
+</ul>
+<p><strong>Resources Needed:</strong></p>
+<ul>
+<li>1 Data Scientist</li>
+<li>1 ML Engineer</li>
+<li>1 Product Manager</li>
+</ul>
+<h2 id="deployment-architecture">Deployment Architecture</h2>
+<h3 id="production-environment">Production Environment</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># docker-compose.prod.yml</span>
+<span class="hljs-attr">version:</span> <span class="hljs-string">'3.8'</span>
+<span class="hljs-attr">services:</span>
+  <span class="hljs-attr">api-gateway:</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">nginx:alpine</span>
+    <span class="hljs-attr">ports:</span> <span class="hljs-string">["80:80",</span> <span class="hljs-string">"443:443"</span><span class="hljs-string">]</span>
+    <span class="hljs-attr">volumes:</span> <span class="hljs-string">["./nginx.conf:/etc/nginx/nginx.conf"]</span>
+  
+  <span class="hljs-attr">coaching-api:</span>
+    <span class="hljs-attr">build:</span> <span class="hljs-string">./backend</span>
+    <span class="hljs-attr">replicas:</span> <span class="hljs-number">3</span>
+    <span class="hljs-attr">environment:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">DATABASE_URL=${DATABASE_URL}</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">REDIS_URL=${REDIS_URL}</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-string">OPENAI_API_KEY=${OPENAI_API_KEY}</span>
+    
+  <span class="hljs-attr">mcp-servers:</span>
+    <span class="hljs-attr">build:</span> <span class="hljs-string">./mcp_servers</span>
+    <span class="hljs-attr">replicas:</span> <span class="hljs-number">2</span>
+    
+  <span class="hljs-attr">worker:</span>
+    <span class="hljs-attr">build:</span> <span class="hljs-string">./backend</span>
+    <span class="hljs-attr">command:</span> <span class="hljs-string">celery</span> <span class="hljs-string">worker</span> <span class="hljs-string">-A</span> <span class="hljs-string">app.celery_app</span>
+    
+  <span class="hljs-attr">scheduler:</span>
+    <span class="hljs-attr">build:</span> <span class="hljs-string">./backend</span>
+    <span class="hljs-attr">command:</span> <span class="hljs-string">celery</span> <span class="hljs-string">beat</span> <span class="hljs-string">-A</span> <span class="hljs-string">app.celery_app</span>
+    
+  <span class="hljs-attr">redis:</span>
+    <span class="hljs-attr">image:</span> <span class="hljs-string">redis:7-alpine</span>
+    <span class="hljs-attr">volumes:</span> <span class="hljs-string">["redis_data:/data"]</span>
+    
+<span class="hljs-attr">volumes:</span>
+  <span class="hljs-attr">redis_data:</span>
+</div></code></pre>
+<h3 id="cicd-pipeline">CI/CD Pipeline</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># .github/workflows/deploy.yml</span>
+<span class="hljs-attr">name:</span> <span class="hljs-string">Deploy</span> <span class="hljs-string">Zoe</span> <span class="hljs-string">AI</span>
+<span class="hljs-attr">on:</span>
+  <span class="hljs-attr">push:</span>
+    <span class="hljs-attr">branches:</span> <span class="hljs-string">[main]</span>
+
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">test:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v3</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Run</span> <span class="hljs-string">Tests</span>
+        <span class="hljs-attr">run:</span> <span class="hljs-string">|
+          python -m pytest tests/
+          python -m pytest --cov=app tests/
+</span>  
+  <span class="hljs-attr">deploy:</span>
+    <span class="hljs-attr">needs:</span> <span class="hljs-string">test</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">Deploy</span> <span class="hljs-string">to</span> <span class="hljs-string">AWS</span> <span class="hljs-string">ECS</span>
+        <span class="hljs-attr">uses:</span> <span class="hljs-string">aws-actions/amazon-ecs-deploy-task-definition@v1</span>
+</div></code></pre>
+<h2 id="security--compliance">Security &amp; Compliance</h2>
+<h3 id="data-protection">Data Protection</h3>
+<ul>
+<li>End-to-end encryption for messages</li>
+<li>GDPR compliance for EU users</li>
+<li>HIPAA considerations for health data</li>
+<li>PCI DSS for any payment processing</li>
+</ul>
+<h3 id="authentication--authorization">Authentication &amp; Authorization</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># security/auth.py</span>
+<span class="hljs-keyword">from</span> fastapi_users <span class="hljs-keyword">import</span> FastAPIUsers
+<span class="hljs-keyword">from</span> fastapi_users.authentication <span class="hljs-keyword">import</span> JWTAuthentication
+
+<span class="hljs-comment"># JWT-based authentication</span>
+jwt_authentication = JWTAuthentication(
+    secret=settings.JWT_SECRET,
+    lifetime_seconds=<span class="hljs-number">3600</span>,
+    tokenUrl=<span class="hljs-string">"auth/jwt/login"</span>
+)
+
+<span class="hljs-comment"># Phone number verification</span>
+<span class="hljs-keyword">async</span> <span class="hljs-function"><span class="hljs-keyword">def</span> <span class="hljs-title">verify_phone_number</span><span class="hljs-params">(phone: str, code: str)</span> -&gt; bool:</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> sms_service.verify_code(phone, code)
+</div></code></pre>
+<h2 id="monitoring--analytics">Monitoring &amp; Analytics</h2>
+<h3 id="application-monitoring">Application Monitoring</h3>
+<pre class="hljs"><code><div><span class="hljs-comment"># monitoring/metrics.py</span>
+<span class="hljs-keyword">from</span> prometheus_client <span class="hljs-keyword">import</span> Counter, Histogram, Gauge
+
+<span class="hljs-comment"># Business Metrics</span>
+user_registrations = Counter(<span class="hljs-string">'zoe_user_registrations_total'</span>)
+messages_processed = Counter(<span class="hljs-string">'zoe_messages_processed_total'</span>, [<span class="hljs-string">'platform'</span>, <span class="hljs-string">'intent'</span>])
+goal_completions = Counter(<span class="hljs-string">'zoe_goal_completions_total'</span>, [<span class="hljs-string">'category'</span>])
+response_time = Histogram(<span class="hljs-string">'zoe_response_time_seconds'</span>)
+active_users = Gauge(<span class="hljs-string">'zoe_active_users'</span>)
+
+<span class="hljs-comment"># Technical Metrics</span>
+database_connections = Gauge(<span class="hljs-string">'zoe_db_connections'</span>)
+redis_memory_usage = Gauge(<span class="hljs-string">'zoe_redis_memory_bytes'</span>)
+mcp_server_health = Gauge(<span class="hljs-string">'zoe_mcp_server_up'</span>, [<span class="hljs-string">'server_name'</span>])
+</div></code></pre>
+<h3 id="analytics-dashboard">Analytics Dashboard</h3>
+<ul>
+<li>User engagement metrics</li>
+<li>Goal completion rates</li>
+<li>Platform usage statistics</li>
+<li>AI model performance</li>
+<li>System health monitoring</li>
+</ul>
+<h2 id="cost-analysis">Cost Analysis</h2>
+<h3 id="monthly-operational-costs">Monthly Operational Costs</h3>
+<pre class="hljs"><code><div>Infrastructure (AWS):
+- EC2/ECS: $400
+- RDS PostgreSQL: $150
+- ElastiCache Redis: $100
+- S3 Storage: $50
+- Load Balancer: $25
+- Data Transfer: $75
+Total Infrastructure: $800
+
+Third-party Services:
+- WhatsApp Business API: $200-500 (usage-based)
+- OpenAI/Anthropic API: $300-800 (usage-based)
+- SMS Verification: $50
+- Monitoring Tools: $100
+Total Services: $650-1450
+
+Total Monthly Cost: $1450-2250
+</div></code></pre>
+<h3 id="scaling-projections">Scaling Projections</h3>
+<ul>
+<li>1K users: $1,500/month</li>
+<li>10K users: $3,000/month</li>
+<li>50K users: $8,000/month</li>
+<li>100K users: $15,000/month</li>
+</ul>
+<h2 id="development-timeline">Development Timeline</h2>
+<h3 id="12-week-implementation-plan">12-Week Implementation Plan</h3>
+<p><strong>Weeks 1-2: Foundation</strong></p>
+<ul>
+<li>Set up development environment</li>
+<li>Implement core LangGraph workflows</li>
+<li>Create MCP server architecture</li>
+<li>Database design and setup</li>
+</ul>
+<p><strong>Weeks 3-4: Core Features</strong></p>
+<ul>
+<li>User registration and authentication</li>
+<li>Goal setting and plan generation</li>
+<li>Basic coaching logic</li>
+<li>API endpoints</li>
+</ul>
+<p><strong>Weeks 5-6: Messaging Integration</strong></p>
+<ul>
+<li>WhatsApp Business API setup</li>
+<li>Telegram bot implementation</li>
+<li>Webhook processing</li>
+<li>Message routing</li>
+</ul>
+<p><strong>Weeks 7-8: AI Enhancement</strong></p>
+<ul>
+<li>Advanced coaching algorithms</li>
+<li>Personalization features</li>
+<li>Progress tracking</li>
+<li>Reminder system</li>
+</ul>
+<p><strong>Weeks 9-10: Testing &amp; Optimization</strong></p>
+<ul>
+<li>Load testing</li>
+<li>Security auditing</li>
+<li>Performance optimization</li>
+<li>Bug fixes</li>
+</ul>
+<p><strong>Weeks 11-12: Deployment &amp; Launch</strong></p>
+<ul>
+<li>Production deployment</li>
+<li>Monitoring setup</li>
+<li>User acceptance testing</li>
+<li>Soft launch</li>
+</ul>
+<h2 id="team-requirements">Team Requirements</h2>
+<h3 id="core-team-7-people">Core Team (7 people)</h3>
+<ul>
+<li><strong>Technical Lead</strong> (LangGraph/AI expertise)</li>
+<li><strong>Backend Developer</strong> (Python/FastAPI)</li>
+<li><strong>MCP Integration Specialist</strong></li>
+<li><strong>DevOps Engineer</strong> (AWS/Docker)</li>
+<li><strong>Frontend Developer</strong> (React/Dashboard)</li>
+<li><strong>QA Engineer</strong></li>
+<li><strong>Product Manager</strong></li>
+</ul>
+<h3 id="extended-team-for-scaling">Extended Team (for scaling)</h3>
+<ul>
+<li><strong>Data Scientist</strong></li>
+<li><strong>Mobile Developer</strong></li>
+<li><strong>UI/UX Designer</strong></li>
+<li><strong>Customer Success Manager</strong></li>
+</ul>
+<p>This architecture provides a robust, scalable foundation for your Zoe AI Life Coach system using modern AI orchestration tools and protocols.</p>
+
+</body>
+</html>

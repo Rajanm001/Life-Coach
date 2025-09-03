@@ -1,0 +1,78 @@
+[project]
+name = "life-coach"
+version = "0.1.0"
+description = "Zoe AI Life Coach - Agentic AI system for personalized coaching"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # Core Backend
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.0.0",
+    "sqlalchemy>=2.0.0",
+    "alembic>=1.12.0",
+    "psycopg2-binary>=2.9.0",
+    # AI/ML Stack
+    "langgraph>=0.1.0",
+    "langchain>=0.1.0",
+    "langchain-openai>=0.1.0",
+    "openai>=1.0.0",
+    "sentence-transformers>=2.2.0",
+    "chromadb>=0.4.0",
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    # MCP (Model Context Protocol)
+    "mcp>=0.1.0",
+    # Task Queue & Caching
+    "celery>=5.3.0",
+    "redis>=5.0.0",
+    # Authentication
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.0",
+    "python-multipart>=0.0.6",
+    # Messaging Platforms
+    "python-telegram-bot>=20.0",
+    "twilio>=8.0.0", # For WhatsApp
+    # Environment & Config
+    "python-dotenv>=1.0.0",
+    "pydantic-settings>=2.0.0",
+    # Development & Testing
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.5.0",
+    "asyncpg>=0.30.0",
+    "email-validator>=2.3.0",
+    "aiosqlite>=0.21.0",
+    "pyjwt>=2.10.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["life_coach"]
+
+[tool.black]
+line-length = 200
+target-version = ['py312']
+
+[tool.isort]
+profile = "black"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
